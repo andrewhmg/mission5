@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Tutoring Calculator";
+}
+
+<div class="container mt-5">
+    <div class="card mx-auto shadow" style="max-width: 500px;">
+        <div class="card-body">
+            <h2 class="card-title text-center">Tutoring Calculator</h2>
+            <hr />
+            
+            <div class="mb-3">
+                <label for="hours" class="form-label">Number of Hours:</label>
+                <input type="number" id="hours" class="form-control" placeholder="Enter hours...">
+                <div id="error" class="text-danger mt-1" style="display:none;">Please enter a positive number.</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price Per Hour ($):</label>
+                <input type="text" id="rate" class="form-control" value="100" readonly>
+            </div>
+
+            <div class="d-grid">
+                <button id="btnCalculate" class="btn btn-success">Calculate Total</button>
+            </div>
+
+            <div class="mt-4">
+                <label class="form-label">Total Cost:</label>
+                <input type="text" id="total" class="form-control bg-light" readonly>
+            </div>
+
+            <div class="mt-3 text-center">
+                <a asp-action="Index">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $("#btnCalculate").click(function() {
+                const hours = $("#hours").val();
+                const rate = $("#rate").val();
+
+                // Requirement: Validation for positive number
+                if (hours > 0) {
+                    $("#error").hide();
+                    const totalCost = hours * rate;
+                    $("#total").val("$" + totalCost.toFixed(2));
+                } else {
+                    $("#error").show();
+                    $("#total").val("");
+                }
+            });
+        });
+    </script>
+}
